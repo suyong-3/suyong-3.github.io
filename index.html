@@ -38,7 +38,12 @@
     .band { padding: 56px 0; }
     .band-soft  { background: var(--soft); }
     .band-white { background: var(--white); }
-    .page .band-white + .band-white { border-top: 1px solid var(--line); }
+    /* 섹션 구분선: 글이 있는 폭만큼만 */
+    .page .band-white + .band-white {
+      background-image: linear-gradient(var(--line), var(--line));
+      background-size: min(896px, calc(100% - 64px)) 1px;
+      background-position: top center; background-repeat: no-repeat;
+    }
     .page .band { padding: 44px 0; }
 
     /* ---------- 상단 메뉴 ---------- */
@@ -130,6 +135,7 @@
     @media (max-width: 560px) {
       .band { padding: 40px 0; }
       .inner { padding: 0 22px; }
+      .page .band-white + .band-white { background-size: calc(100% - 44px) 1px; }
       .intro { flex-direction: column; gap: 22px; }
       .photo { width: 120px; height: 148px; font-size: 30px; }
       h1 { font-size: 29px; }
