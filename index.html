@@ -99,6 +99,11 @@
       border: 1px solid var(--line); background: #fff; align-self: flex-start;
     }
     .pub-thumb img { width: 100%; display: block; }
+    .thumb-fallback {
+      aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 22px;
+    }
+    .thumb-fallback span { font-size: 13px; font-weight: 500; color: var(--muted); }
     .pub-body { flex: 1; }
     .pub-title { font-weight: 600; font-size: 16.5px; line-height: 1.4; color: var(--text); }
     .pub-authors { margin: 6px 0 2px; font-size: 15px; }
@@ -182,15 +187,15 @@
           <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
           LinkedIn
         </a>
-        <!-- CV를 올리면 아래 주석을 해제하세요 (images 폴더 옆에 cv.pdf 업로드)
+        <!-- CV를 올리면 아래 주석을 해제하세요 (index.html 옆에 cv.pdf 업로드)
         <a href="cv.pdf">CV</a>
         -->
       </div>
     </div>
 
-    <!-- 프로필 사진: images/profile.jpg 를 업로드하면 자동으로 표시됩니다. 없으면 이니셜(SY)이 보입니다. -->
+    <!-- 프로필 사진: profile.jpg 를 index.html 옆에 업로드하면 자동으로 표시됩니다. 없으면 이니셜(SY)이 보입니다. -->
     <div class="photo">
-      <img src="images/profile.jpg" alt="Suyong Yun" onerror="this.remove()">
+      <img src="profile.jpg" alt="Suyong Yun" onerror="this.remove()">
       <span>SY</span>
     </div>
   </header>
@@ -224,8 +229,9 @@
     <div class="pub highlight">
       <div class="pub-thumb">
         <a href="https://geppa.github.io/ReQuest/">
-          <!-- 대표 이미지를 images/request.jpg 로 저장한 뒤 src를 "images/request.jpg" 로 바꾸는 것을 권장합니다. -->
-          <img src="https://geppa.github.io/ReQuest/static/images/teaser.jpg" alt="ReQuest teaser">
+          <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 여기에 표시됩니다. 없으면 글자 상자가 대신 보입니다. -->
+          <img src="request.jpg" alt="ReQuest teaser"
+               onerror="this.outerHTML='&lt;div class=&quot;thumb-fallback&quot;&gt;ReQuest&lt;span&gt;ECCV 2026&lt;/span&gt;&lt;/div&gt;'">
         </a>
       </div>
       <div class="pub-body">
