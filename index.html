@@ -95,10 +95,17 @@
     .pub { display: flex; gap: 24px; padding: 18px; margin: 0 -18px; border-radius: 12px; }
     .pub.highlight { background: var(--card); }
     .pub-thumb {
+      position: relative;
       width: 220px; flex-shrink: 0; border-radius: 8px; overflow: hidden;
       border: 1px solid var(--line); background: #fff; align-self: flex-start;
     }
     .pub-thumb img { width: 100%; display: block; }
+    .venue-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 1;
+      background: var(--tag); color: #fff; font-size: 11.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 4px; letter-spacing: 0.02em;
+    }
+    .tldr { font-weight: 700; color: var(--text); margin-right: 4px; }
     .thumb-fallback {
       aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 22px;
@@ -228,6 +235,7 @@
 
     <div class="pub highlight">
       <div class="pub-thumb">
+        <span class="venue-badge">ECCV 2026</span>
         <a href="https://geppa.github.io/ReQuest/">
           <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 여기에 표시됩니다. 없으면 글자 상자가 대신 보입니다. -->
           <img src="request.jpg" alt="ReQuest teaser"
@@ -242,7 +250,7 @@
         </div>
         <div class="pub-venue"><b>ECCV 2026</b> · European Conference on Computer Vision</div>
         <p class="pub-desc">
-          The model first answers from uniformly sampled frames and checks its own uncertainty; only when unsure does a
+          <span class="tldr">TL;DR</span>The model first answers from uniformly sampled frames and checks its own uncertainty; only when unsure does a
           lightweight question-aware selector pick more informative frames for a second look, keeping the MLLM frozen.
         </p>
         <div class="pub-links">
@@ -273,8 +281,7 @@
         <div class="what">Kyung Hee University</div>
         <div class="sub">Integrated M.S./Ph.D. in Artificial Intelligence · Advisor: Prof. Seong-Tae Kim</div>
       </div>
-      <!-- 입학 연도를 넣으세요. 예: Mar 2024 – Present -->
-      <div class="when">Present</div>
+      <div class="when">2025 – Present</div>
     </div>
   </section>
 
