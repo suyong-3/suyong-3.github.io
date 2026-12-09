@@ -11,28 +11,40 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <style>
+    /* =========================================================
+       색감은 여기서만 바꾸면 전체에 적용됩니다.
+       --accent : 링크·버튼·포인트 색
+       --accent-soft : 포인트 색의 연한 배경
+       --tag : 학회 배지 색
+       ========================================================= */
     :root {
-      --bg: #ffffff;
-      --text: #1f2328;
-      --muted: #5f6b7a;
-      --line: #e6e8eb;
-      --accent: #1a5fb4;
-      --accent-soft: #eaf1fb;
-      --tag: #b3261e;
-      --card: #f7f8fa;
+      --bg: #fbf9f2;          /* 크림 배경 */
+      --surface: #ffffff;
+      --text: #3b332d;        /* 따뜻한 짙은 갈색 */
+      --muted: #857d77;       /* 웜 그레이 */
+      --line: #ebe4d8;
+      --accent: #a8703f;      /* 글자용 카라멜 (가독성 위해 조금 진하게) */
+      --accent-2: #d4a46e;    /* 탄 / 카멜 */
+      --accent-soft: #f9e9c5; /* 버터 크림 */
+      --peach: #fde4d8;       /* 피치 */
+      --tag: #b97a5c;         /* 클레이 (학회 배지) */
+      --nav-bg: rgba(251, 249, 242, 0.9);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111418;
-        --text: #e6e9ee;
-        --muted: #9aa4b2;
-        --line: #262b33;
-        --accent: #79a8f2;
-        --accent-soft: #1a2433;
-        --tag: #ff8a80;
-        --card: #171b21;
+        --bg: #1d1a17;
+        --surface: #26221e;
+        --text: #efe8df;
+        --muted: #a8a09a;
+        --line: #383129;
+        --accent: #e0b07a;
+        --accent-2: #d4a46e;
+        --accent-soft: #3a2f22;
+        --peach: #3d2c25;
+        --tag: #c98b6b;
+        --nav-bg: rgba(29, 26, 23, 0.9);
       }
     }
     * { box-sizing: border-box; }
@@ -43,251 +55,365 @@
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 40px; }
 
-    /* ---------- Header ---------- */
-    .hero { display: flex; gap: 40px; align-items: center; }
+    /* ---------- Top navigation ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(160%) blur(10px);
+      -webkit-backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 880px; margin: 0 auto; padding: 0 24px;
+      height: 60px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 19px; font-weight: 700; color: var(--text); letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs a {
+      padding: 6px 14px; border-radius: 8px;
+      font-size: 15px; font-weight: 500; color: var(--muted);
+    }
+    .tabs a:hover { color: var(--text); background: var(--peach); text-decoration: none; }
+    .tabs a.active { color: var(--text); background: var(--peach); font-weight: 600; }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 24px 40px; }
+    .page { display: none; animation: fade 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Bio: hero ---------- */
+    .hero {
+      display: flex; gap: 40px; align-items: center;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 36px;
+    }
     .hero-text { flex: 1; }
-    h1 { font-size: 34px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em; }
+    h1 {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 38px; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.015em; line-height: 1.2;
+    }
     .role { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+    .role b { color: var(--accent); font-weight: 600; }
     .hero p { margin: 0 0 14px; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
     .links a {
       display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
-      font-size: 14px; font-weight: 500; color: var(--text);
+      padding: 7px 13px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 14px; font-weight: 600;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .links a:hover { background: var(--accent-2); color: #fff; text-decoration: none; }
     .links svg { width: 15px; height: 15px; fill: currentColor; }
 
     .photo {
-      width: 190px; height: 190px; flex-shrink: 0;
-      border-radius: 50%; overflow: hidden;
+      position: relative; width: 180px; height: 220px; flex-shrink: 0;
+      border-radius: 14px; overflow: hidden;
       background: var(--accent-soft); color: var(--accent);
       display: flex; align-items: center; justify-content: center;
-      font-size: 56px; font-weight: 700; position: relative;
+      font-family: "Source Serif 4", Georgia, serif; font-size: 54px; font-weight: 700;
     }
     .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* ---------- Sections ---------- */
-    section { margin-top: 52px; }
+    section { margin-top: 48px; }
     h2 {
-      font-size: 20px; font-weight: 700; margin: 0 0 18px;
-      padding-bottom: 8px; border-bottom: 1px solid var(--line);
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 23px; font-weight: 700; margin: 0 0 18px; letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    h2::before {
+      content: ""; width: 6px; height: 22px; border-radius: 3px; background: var(--accent-2);
     }
     .interests { display: flex; flex-wrap: wrap; gap: 8px; }
     .interests span {
-      background: var(--accent-soft); color: var(--accent);
-      padding: 4px 12px; border-radius: 6px; font-size: 14px; font-weight: 500;
+      background: var(--peach); border: 1px solid transparent; color: var(--text);
+      padding: 5px 13px; border-radius: 999px; font-size: 14px; font-weight: 500;
     }
 
-    .news { list-style: none; padding: 0; margin: 0; }
-    .news li { display: flex; gap: 16px; padding: 6px 0; }
-    .news .date { color: var(--muted); min-width: 84px; font-variant-numeric: tabular-nums; font-size: 15px; }
-    .badge { color: var(--tag); font-weight: 600; }
+    .news { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+    .news li { position: relative; display: flex; gap: 18px; padding: 6px 0 12px 22px; }
+    .news li::before {
+      content: ""; position: absolute; left: -7px; top: 13px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent-2);
+    }
+    .news .date { color: var(--accent); min-width: 78px; font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+    .badge { color: var(--tag); font-weight: 700; }
 
-    /* ---------- Publications ---------- */
-    .pub { display: flex; gap: 24px; padding: 18px; margin: 0 -18px; border-radius: 12px; }
-    .pub.highlight { background: var(--card); }
+    .edu {
+      display: flex; justify-content: space-between; gap: 16px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px;
+    }
+    .edu + .edu { margin-top: 10px; }
+    .edu .what { font-weight: 600; }
+    .edu .sub { color: var(--muted); font-size: 15px; }
+    .edu .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      font-weight: 600; font-size: 15px;
+    }
+
+    /* ---------- Projects ---------- */
+    .page-head h1 { font-size: 34px; }
+    .page-head p { color: var(--muted); margin: 6px 0 0; }
+    .page-head .scholar { font-weight: 600; }
+
+    .pub {
+      display: flex; gap: 26px; padding: 22px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    }
+    .pub + .pub { margin-top: 16px; }
     .pub-thumb {
-      position: relative;
-      width: 220px; flex-shrink: 0; border-radius: 8px; overflow: hidden;
+      position: relative; width: 250px; flex-shrink: 0; border-radius: 10px; overflow: hidden;
       border: 1px solid var(--line); background: #fff; align-self: flex-start;
     }
     .pub-thumb img { width: 100%; display: block; }
+    .thumb-fallback {
+      aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent);
+      font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 24px;
+    }
+    .thumb-fallback span { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); }
     .venue-badge {
       position: absolute; top: 8px; left: 8px; z-index: 1;
       background: var(--tag); color: #fff; font-size: 11.5px; font-weight: 700;
-      padding: 2px 8px; border-radius: 4px; letter-spacing: 0.02em;
+      padding: 2px 8px; border-radius: 5px; letter-spacing: 0.02em;
     }
-    .tldr { font-weight: 700; color: var(--text); margin-right: 4px; }
-    .thumb-fallback {
-      aspect-ratio: 16 / 10; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 22px;
-    }
-    .thumb-fallback span { font-size: 13px; font-weight: 500; color: var(--muted); }
     .pub-body { flex: 1; }
-    .pub-title { font-weight: 600; font-size: 16.5px; line-height: 1.4; color: var(--text); }
+    .pub-title { font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--text); }
+    .pub-title:hover { color: var(--accent); }
     .pub-authors { margin: 6px 0 2px; font-size: 15px; }
-    .pub-authors .me { font-weight: 700; }
-    .pub-venue { font-style: italic; font-size: 15px; color: var(--muted); }
-    .pub-venue b { font-style: normal; color: var(--tag); }
-    .pub-desc { font-size: 14.5px; color: var(--muted); margin: 8px 0 0; }
-    .pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pub-authors .me { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-2); text-underline-offset: 3px; }
+    .pub-venue { font-size: 15px; color: var(--muted); }
+    .pub-venue b { color: var(--tag); }
+    .pub-desc { font-size: 14.5px; color: var(--muted); margin: 10px 0 0; }
+    .tldr {
+      display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px;
+      background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 12px;
+    }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
     .pub-links a, .pub-links button {
-      font: inherit; font-size: 13px; font-weight: 500;
-      padding: 3px 10px; border-radius: 6px; cursor: pointer;
+      font: inherit; font-size: 13px; font-weight: 600;
+      padding: 4px 11px; border-radius: 7px; cursor: pointer;
       border: 1px solid var(--line); background: var(--bg); color: var(--text);
     }
     .pub-links a:hover, .pub-links button:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
     .bibtex {
       display: none; margin-top: 10px; padding: 12px 14px; border-radius: 8px;
-      background: var(--card); border: 1px solid var(--line);
+      background: var(--bg); border: 1px solid var(--line);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
       white-space: pre; overflow-x: auto; line-height: 1.5;
     }
     .bibtex.open { display: block; }
-    .note { font-size: 13.5px; color: var(--muted); margin-top: 10px; }
-
-    /* ---------- Education ---------- */
-    .edu { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
-    .edu .what { font-weight: 600; }
-    .edu .sub { color: var(--muted); font-size: 15px; }
-    .edu .when { color: var(--muted); font-size: 15px; white-space: nowrap; }
+    .note { font-size: 13.5px; color: var(--muted); margin-top: 14px; }
 
     footer {
-      margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line);
+      max-width: 880px; margin: 24px auto 0; padding: 20px 24px 36px;
+      border-top: 1px solid var(--line);
       color: var(--muted); font-size: 13px; text-align: center;
     }
 
-    @media (max-width: 680px) {
-      .wrap { padding-top: 36px; }
-      .hero { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
-      .photo { width: 140px; height: 140px; font-size: 42px; }
-      .pub { flex-direction: column; gap: 14px; }
+    @media (max-width: 700px) {
+      .wrap { padding-top: 28px; }
+      .hero { flex-direction: column-reverse; align-items: flex-start; gap: 22px; padding: 24px; }
+      .photo { width: 130px; height: 160px; font-size: 40px; }
+      h1 { font-size: 32px; }
+      .pub { flex-direction: column; gap: 14px; padding: 16px; }
       .pub-thumb { width: 100%; }
       .news li { flex-direction: column; gap: 0; }
-      .edu { flex-direction: column; gap: 0; }
+      .edu { flex-direction: column; gap: 2px; }
     }
   </style>
 </head>
 <body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#bio">Suyong Yun</a>
+    <div class="tabs">
+      <a href="#bio" data-page="bio">Bio</a>
+      <a href="#projects" data-page="projects">Projects</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-  <!-- ================= ABOUT ================= -->
-  <header class="hero">
-    <div class="hero-text">
-      <h1>Suyong Yun</h1>
-      <p class="role">Integrated M.S./Ph.D. Student · Artificial Intelligence · Kyung Hee University</p>
+  <!-- =====================================================
+       BIO 페이지
+       ===================================================== -->
+  <div class="page" id="page-bio">
 
-      <p>
-        I am an Integrated M.S./Ph.D. student in Artificial Intelligence at
-        <a href="https://khu.ac.kr/">Kyung Hee University</a>, working in the
-        <a href="http://ami.khu.ac.kr/">AugMented Intelligence (AMI) Lab</a> under the supervision of
-        Prof. <a href="https://sites.google.com/site/sseongtaekim/home">Seong-Tae Kim</a>.
-      </p>
-      <p>
-        I study how multimodal models can watch and reason about video. In particular, I am interested in
-        <b>long-form and streaming videos</b>, where the evidence needed to answer a question is scattered across
-        long time spans, and in making video-language models decide <b>where to look</b> efficiently.
-      </p>
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Suyong Yun</h1>
+        <p class="role"><b>Integrated M.S./Ph.D. Student</b> · Artificial Intelligence · Kyung Hee University</p>
 
-      <div class="links">
-        <a href="mailto:sy9267@khu.ac.kr">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          Email
-        </a>
-        <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">
-          <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.2v4L12 20l6.18-3.8v-4L12 15.6l-6.18-3.4z"/></svg>
-          Google Scholar
-        </a>
-        <a href="https://github.com/suyong-3">
-          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/sy980612/">
-          <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-          LinkedIn
-        </a>
-        <!-- CV를 올리면 아래 주석을 해제하세요 (index.html 옆에 cv.pdf 업로드)
-        <a href="cv.pdf">CV</a>
-        -->
-      </div>
-    </div>
-
-    <!-- 프로필 사진: profile.jpg 를 index.html 옆에 업로드하면 자동으로 표시됩니다. 없으면 이니셜(SY)이 보입니다. -->
-    <div class="photo">
-      <img src="profile.jpg" alt="Suyong Yun" onerror="this.remove()">
-      <span>SY</span>
-    </div>
-  </header>
-
-  <!-- ================= INTERESTS ================= -->
-  <section>
-    <h2>Research Interests</h2>
-    <div class="interests">
-      <span>Video-Language Understanding</span>
-      <span>Long-Form Video QA</span>
-      <span>Streaming Video</span>
-      <span>Multimodal LLMs</span>
-      <span>Efficient Frame Selection</span>
-    </div>
-  </section>
-
-  <!-- ================= NEWS ================= -->
-  <section>
-    <h2>News</h2>
-    <ul class="news">
-      <!-- 새 소식은 맨 위에 추가하세요. 날짜는 실제 날짜로 수정하세요. -->
-      <li><span class="date">2026</span>
-        <span><span class="badge">[ECCV 2026]</span> Our paper <a href="https://geppa.github.io/ReQuest/">ReQuest</a> on question-aware frame selection for long-form video QA was accepted to ECCV 2026.</span></li>
-    </ul>
-  </section>
-
-  <!-- ================= PUBLICATIONS ================= -->
-  <section>
-    <h2>Publications</h2>
-
-    <div class="pub highlight">
-      <div class="pub-thumb">
-        <span class="venue-badge">ECCV 2026</span>
-        <a href="https://geppa.github.io/ReQuest/">
-          <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 여기에 표시됩니다. 없으면 글자 상자가 대신 보입니다. -->
-          <img src="request.jpg" alt="ReQuest teaser"
-               onerror="this.outerHTML='&lt;div class=&quot;thumb-fallback&quot;&gt;ReQuest&lt;span&gt;ECCV 2026&lt;/span&gt;&lt;/div&gt;'">
-        </a>
-      </div>
-      <div class="pub-body">
-        <a class="pub-title" href="https://geppa.github.io/ReQuest/">ReQuest: Rethinking-based Question-Aware Frame Selection for Long-Form Video QA</a>
-        <div class="pub-authors">
-          Minkuk Kim*, <span class="me">Suyong Yun*</span>, Young Tae Kim, Jinyoung Moon, Jinwoo Choi†,
-          <a href="https://sites.google.com/site/sseongtaekim/home">Seong Tae Kim</a>†
-        </div>
-        <div class="pub-venue"><b>ECCV 2026</b> · European Conference on Computer Vision</div>
-        <p class="pub-desc">
-          <span class="tldr">TL;DR</span>The model first answers from uniformly sampled frames and checks its own uncertainty; only when unsure does a
-          lightweight question-aware selector pick more informative frames for a second look, keeping the MLLM frozen.
+        <p>
+          I am an Integrated M.S./Ph.D. student in Artificial Intelligence at
+          <a href="https://khu.ac.kr/">Kyung Hee University</a>, working in the
+          <a href="http://ami.khu.ac.kr/">AugMented Intelligence (AMI) Lab</a> under the supervision of
+          Prof. <a href="https://sites.google.com/site/sseongtaekim/home">Seong-Tae Kim</a>.
         </p>
-        <div class="pub-links">
-          <a href="https://arxiv.org/abs/2607.01737">arXiv</a>
-          <a href="https://geppa.github.io/ReQuest/static/pdf/ReQuest_ECCV2026.pdf">PDF</a>
-          <a href="https://github.com/ailab-kyunghee/ReQuest">Code</a>
-          <a href="https://geppa.github.io/ReQuest/">Project Page</a>
-          <a href="https://geppa.github.io/ReQuest/static/pdf/ReQuest_ECCV2026_poster.pdf">Poster</a>
-          <button onclick="this.closest('.pub-body').querySelector('.bibtex').classList.toggle('open')">BibTeX</button>
+        <p>
+          I study how multimodal models can watch and reason about video. In particular, I am interested in
+          <b>long-form and streaming videos</b>, where the evidence needed to answer a question is scattered across
+          long time spans, and in making video-language models decide <b>where to look</b> efficiently.
+        </p>
+
+        <div class="links">
+          <a href="mailto:sy9267@khu.ac.kr">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email
+          </a>
+          <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">
+            <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-6.18 9.2v4L12 20l6.18-3.8v-4L12 15.6l-6.18-3.4z"/></svg>
+            Google Scholar
+          </a>
+          <a href="https://github.com/suyong-3">
+            <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/sy980612/">
+            <svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            LinkedIn
+          </a>
+          <!-- CV를 올리면 아래 주석을 해제하세요 (index.html 옆에 cv.pdf 업로드)
+          <a href="cv.pdf">CV</a>
+          -->
         </div>
+      </div>
+
+      <!-- 프로필 사진: profile.jpg 를 index.html 옆에 업로드하면 표시됩니다. 없으면 이니셜(SY)이 보입니다. -->
+      <div class="photo">
+        <img src="profile.jpg" alt="Suyong Yun" onerror="this.remove()">
+        <span>SY</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Research Interests</h2>
+      <div class="interests">
+        <span>Video-Language Understanding</span>
+        <span>Long-Form Video QA</span>
+        <span>Streaming Video</span>
+        <span>Multimodal LLMs</span>
+        <span>Efficient Frame Selection</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>News</h2>
+      <ul class="news">
+        <!-- 새 소식은 맨 위에 추가하세요 -->
+        <li><span class="date">Jun 2026</span>
+          <span><span class="badge">[ECCV 2026]</span> Our paper <a href="#projects">ReQuest</a> on question-aware frame selection for long-form video QA was accepted to ECCV 2026.</span></li>
+      </ul>
+      <a class="cta" href="#projects">See my projects →</a>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div>
+          <div class="what">Kyung Hee University</div>
+          <div class="sub">Integrated M.S./Ph.D. in Artificial Intelligence · Advisor: Prof. Seong-Tae Kim</div>
+        </div>
+        <div class="when">2025 – Present</div>
+      </div>
+      <!-- 학부를 추가하려면 위의 <div class="edu"> ... </div> 블록을 복사해 여기에 붙이고 내용을 바꾸세요 -->
+    </section>
+  </div>
+
+  <!-- =====================================================
+       PROJECTS 페이지
+       ===================================================== -->
+  <div class="page" id="page-projects">
+
+    <div class="page-head">
+      <h1>Projects</h1>
+      <p>Publications and research projects. Full list on
+        <a class="scholar" href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">Google Scholar</a>.</p>
+    </div>
+
+    <section>
+      <h2>Publications</h2>
+
+      <!-- 논문 하나 = <div class="pub"> ... </div> 블록 하나. 새 논문은 이 블록을 복사해서 위에 붙이세요. -->
+      <div class="pub">
+        <div class="pub-thumb">
+          <span class="venue-badge">ECCV 2026</span>
+          <a href="https://geppa.github.io/ReQuest/">
+            <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 표시됩니다. -->
+            <img src="request.jpg" alt="ReQuest teaser"
+                 onerror="this.outerHTML='&lt;div class=&quot;thumb-fallback&quot;&gt;ReQuest&lt;span&gt;ECCV 2026&lt;/span&gt;&lt;/div&gt;'">
+          </a>
+        </div>
+        <div class="pub-body">
+          <a class="pub-title" href="https://geppa.github.io/ReQuest/">ReQuest: Rethinking-based Question-Aware Frame Selection for Long-Form Video QA</a>
+          <div class="pub-authors">
+            Minkuk Kim*, <span class="me">Suyong Yun*</span>, Young Tae Kim, Jinyoung Moon, Jinwoo Choi†,
+            <a href="https://sites.google.com/site/sseongtaekim/home">Seong Tae Kim</a>†
+          </div>
+          <div class="pub-venue"><b>ECCV 2026</b> · European Conference on Computer Vision</div>
+          <p class="pub-desc">
+            <span class="tldr">TL;DR</span>The model first answers from uniformly sampled frames and checks its own
+            uncertainty; only when unsure does a lightweight question-aware selector pick more informative frames for a
+            second look, keeping the MLLM frozen.
+          </p>
+          <div class="pub-links">
+            <a href="https://arxiv.org/abs/2607.01737">arXiv</a>
+            <a href="https://geppa.github.io/ReQuest/static/pdf/ReQuest_ECCV2026.pdf">PDF</a>
+            <a href="https://github.com/ailab-kyunghee/ReQuest">Code</a>
+            <a href="https://geppa.github.io/ReQuest/">Project Page</a>
+            <a href="https://geppa.github.io/ReQuest/static/pdf/ReQuest_ECCV2026_poster.pdf">Poster</a>
+            <button onclick="this.closest('.pub-body').querySelector('.bibtex').classList.toggle('open')">BibTeX</button>
+          </div>
 <div class="bibtex">@inproceedings{kim2026request,
   title     = {ReQuest: Rethinking-Based Question-Aware Frame Selection for Long-Form Video QA},
   author    = {Kim, Minkuk and Yun, Suyong and Kim, Young Tae and Moon, Jinyoung and Choi, Jinwoo and Kim, Seong Tae},
   booktitle = {European Conference on Computer Vision (ECCV)},
   year      = {2026}
 }</div>
+        </div>
       </div>
-    </div>
 
-    <p class="note">* Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
-  </section>
+      <p class="note">* Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
+    </section>
+  </div>
 
-  <!-- ================= EDUCATION ================= -->
-  <section>
-    <h2>Education</h2>
-    <div class="edu">
-      <div>
-        <div class="what">Kyung Hee University</div>
-        <div class="sub">Integrated M.S./Ph.D. in Artificial Intelligence · Advisor: Prof. Seong-Tae Kim</div>
-      </div>
-      <div class="when">2025 – Present</div>
-    </div>
-  </section>
-
-  <footer>
-    © 2026 Suyong Yun · Last updated Dec 2026
-  </footer>
 </div>
+
+<footer>
+  © 2026 Suyong Yun · Kyung Hee University · Last updated Dec 2026
+</footer>
+
+<script>
+  // 주소 끝의 #bio / #projects 에 따라 페이지를 전환합니다.
+  function showPage() {
+    var name = (location.hash || '#bio').slice(1);
+    if (!document.getElementById('page-' + name)) name = 'bio';
+    document.querySelectorAll('.page').forEach(function (p) {
+      p.classList.toggle('active', p.id === 'page-' + name);
+    });
+    document.querySelectorAll('.tabs a').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.page === name);
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', showPage);
+  showPage();
+</script>
 </body>
 </html>
