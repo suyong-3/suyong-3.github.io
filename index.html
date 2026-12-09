@@ -17,11 +17,12 @@
     /* ===== 색은 두 가지만 씁니다. 여기서만 바꾸면 전체에 적용돼요 ===== */
     :root {
       --soft: #f1f1ef;     /* 색 1: 파스텔 그레이 (배경) */
-      --accent: #5f6368;   /* 색 2: 차콜 그레이 (링크·포인트) */
+      --accent: #5f6368;   /* 색 2: 차콜 그레이 (포인트) */
       --white: #ffffff;
-      --text: #2e2925;
-      --muted: #85807b;
-      --line: #ece9e6;
+      --text: #2b2b2b;
+      --muted: #80807d;
+      --line: #e8e8e6;
+      --underline: #b8bab9;
     }
     * { box-sizing: border-box; }
     html, body { background: var(--white); }
@@ -30,121 +31,107 @@
       font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 15.5px; line-height: 1.65; -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--accent); text-decoration: none; }
-    .intro p a, .news a, .pub-authors a, .page-intro a { color: var(--text); text-decoration: underline; text-decoration-color: #b8bab9; text-underline-offset: 3px; }
-    a:hover { text-decoration: underline; }
+    a { color: var(--text); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+    a:hover { text-decoration-color: var(--text); }
 
-    .inner { max-width: 860px; margin: 0 auto; padding: 0 28px; }
-    .band { padding: 48px 0; }
+    .inner { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+    .band { padding: 56px 0; }
     .band-soft  { background: var(--soft); }
     .band-white { background: var(--white); }
 
     /* ---------- 상단 메뉴 ---------- */
     nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
     .nav-inner { height: 58px; display: flex; align-items: center; justify-content: space-between; }
+    nav a { text-decoration: none; }
     .brand { color: var(--text); font-weight: 900; font-size: 17px; letter-spacing: 0.01em; }
-    .brand:hover { color: var(--text); }
     .tabs { display: flex; gap: 6px; }
     .tabs a { color: var(--muted); font-size: 15px; font-weight: 700; padding: 6px 16px; border-radius: 999px; }
     .tabs a:hover { color: var(--text); }
     .tabs a.active { color: var(--text); background: var(--soft); }
 
     .page { display: none; }
-    .page.active { display: block; min-height: calc(100vh - 59px - 66px); }
+    .page.active { display: block; min-height: calc(100vh - 59px - 66px - 273px); }
 
-    h2 { font-size: 20px; font-weight: 900; margin: 0 0 18px; letter-spacing: 0.01em; }
-    h2 .dot { background: var(--accent); display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 10px; vertical-align: 2px; }
-
-    /* ---------- Bio: 소개 (피치) ---------- */
-    .intro { display: flex; gap: 48px; align-items: center; padding: 16px 0; }
-    .intro-text { flex: 1; }
-    h1 { font-size: 34px; font-weight: 900; margin: 0 0 2px; letter-spacing: -0.005em; }
-    .role { color: var(--muted); margin: 0 0 20px; }
-    .intro p { margin: 0 0 14px; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .links a {
-      background: var(--white); color: var(--text); font-weight: 700; font-size: 14px;
-      padding: 7px 15px; border-radius: 999px;
-    }
-    .links a:hover { color: var(--accent); text-decoration: none; }
+    /* ---------- 소개: 왼쪽 사진 + 오른쪽 글 ---------- */
+    .profile { padding: 44px 0; }
+    .intro { display: flex; gap: 36px; align-items: center; }
     .photo {
-      position: relative; width: 180px; height: 180px; flex-shrink: 0;
-      border-radius: 50%; overflow: hidden; background: var(--white);
-      border: 6px solid var(--white); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      position: relative; width: 150px; height: 185px; flex-shrink: 0;
+      border-radius: 6px; overflow: hidden; background: var(--white);
       display: flex; align-items: center; justify-content: center;
       color: var(--accent); font-size: 44px; font-weight: 900;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
     }
     .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .intro-text { flex: 1; }
+    h1 { font-size: 34px; font-weight: 900; margin: 0 0 2px; letter-spacing: -0.005em; line-height: 1.25; }
+    .role { color: var(--muted); margin: 0; }
+    .about p { margin: 0 0 14px; }
+    .about p:last-child { margin-bottom: 0; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .links a {
+      background: var(--white); color: var(--text); font-weight: 700; font-size: 14px;
+      padding: 7px 15px; border-radius: 999px; text-decoration: none;
+    }
+    .links a:hover { background: var(--accent); color: var(--white); }
 
-    /* ---------- Research Interests (흰 배경 + 파스텔 키워드) ---------- */
+    /* ---------- 섹션: 왼쪽 제목 / 오른쪽 내용 ---------- */
+    .sec { display: grid; grid-template-columns: 190px 1fr; gap: 32px; }
+    .sec-label { font-size: 13px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); padding-top: 3px; }
+    .sec-label::after { content: ""; display: block; width: 28px; height: 2px; background: var(--accent); margin-top: 10px; }
+
     .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chips span { padding: 8px 16px; border-radius: 10px; font-weight: 700; font-size: 14.5px; background: var(--soft); }
+    .chips span { padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14.5px; background: var(--white); }
+    .band-white .chips span { background: var(--soft); }
 
-    /* ---------- News (크림) ---------- */
     .news { list-style: none; margin: 0; padding: 0; }
-    .news li {
-      display: flex; gap: 18px; align-items: baseline;
-      background: var(--white); border-radius: 12px; padding: 14px 18px;
-    }
+    .news li { display: flex; gap: 18px; align-items: baseline; background: var(--soft); border-radius: 10px; padding: 14px 18px; }
+    .band-soft .news li { background: var(--white); }
     .news li + li { margin-top: 10px; }
-    .news .date {
-      flex-shrink: 0; font-size: 13px; font-weight: 900; color: var(--accent);
-    }
+    .news .date { flex-shrink: 0; font-size: 13px; font-weight: 900; color: var(--accent); }
 
-    /* ---------- Education (흰 배경) ---------- */
-    .edu {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 16px 20px; border-left: 4px solid var(--accent); background: var(--soft); border-radius: 0 12px 12px 0;
-    }
+    .edu { display: flex; justify-content: space-between; gap: 16px; padding: 16px 20px; border-left: 3px solid var(--accent); background: var(--white); border-radius: 0 10px 10px 0; }
+    .band-white .edu { background: var(--soft); }
     .edu + .edu { margin-top: 10px; }
     .edu .what { font-weight: 900; }
     .edu .sub { color: var(--muted); }
     .edu .when { color: var(--muted); white-space: nowrap; }
 
     /* ---------- Projects ---------- */
-    .page-intro { color: var(--muted); margin: 4px 0 0; }
-    .pub {
-      display: flex; gap: 28px; padding: 22px;
-      background: var(--white); border: 1px solid var(--line); border-radius: 16px;
-    }
+    .pub { display: flex; gap: 24px; padding: 22px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; }
     .pub + .pub { margin-top: 16px; }
-    .pub-thumb { width: 220px; flex-shrink: 0; }
-    .pub-thumb img { width: 100%; display: block; border-radius: 10px; }
-    .thumb-fallback {
-      aspect-ratio: 4 / 3; border-radius: 10px;
-      background: var(--soft);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--accent); font-weight: 900; font-size: 20px;
-    }
+    .pub-thumb { width: 200px; flex-shrink: 0; }
+    .pub-thumb a { text-decoration: none; }
+    .pub-thumb img { width: 100%; display: block; border-radius: 8px; }
+    .thumb-fallback { aspect-ratio: 4 / 3; border-radius: 8px; background: var(--soft); display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 900; font-size: 20px; }
     .pub-body { flex: 1; }
-    .venue-tag {
-      display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.04em;
-      background: var(--soft); color: var(--accent); padding: 2px 10px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .pub-title { display: block; font-weight: 900; font-size: 17px; line-height: 1.4; color: var(--text); }
-    .pub-title:hover { color: var(--accent); text-decoration: none; }
+    .venue-tag { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: 0.06em; background: var(--soft); color: var(--accent); padding: 2px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .pub-title { display: block; font-weight: 900; font-size: 17px; line-height: 1.4; text-decoration: none; }
+    .pub-title:hover { text-decoration: underline; }
     .pub-authors { margin-top: 6px; }
     .pub-authors .me { font-weight: 900; }
     .pub-venue { font-style: italic; color: var(--muted); }
     .pub-desc { margin: 10px 0 0; }
     .pub-links { margin-top: 14px; }
-    .pub-links a {
-      display: inline-block; font-size: 13.5px; font-weight: 700;
-      padding: 6px 16px; border-radius: 999px; background: var(--accent); color: var(--white);
-    }
-    .pub-links a:hover { opacity: 0.88; text-decoration: none; }
+    .pub-links a { display: inline-block; font-size: 13.5px; font-weight: 700; padding: 6px 16px; border-radius: 999px; background: var(--accent); color: var(--white); text-decoration: none; }
+    .pub-links a:hover { opacity: 0.88; }
     .note { color: var(--muted); font-size: 13.5px; margin-top: 16px; }
 
     footer { background: var(--white); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; text-align: center; padding: 22px 0; }
 
-    @media (max-width: 700px) {
-      .band { padding: 36px 0; }
-      .intro { flex-direction: column-reverse; align-items: flex-start; gap: 22px; }
-      .photo { width: 130px; height: 130px; font-size: 34px; }
-      h1 { font-size: 29px; }
+    /* ---------- 좁은 화면 ---------- */
+    @media (max-width: 760px) {
+      .sec { grid-template-columns: 1fr; gap: 14px; }
       .pub { flex-direction: column; gap: 16px; padding: 16px; }
       .pub-thumb { width: 100%; }
-      .news li { flex-direction: column; gap: 6px; }
+    }
+    @media (max-width: 560px) {
+      .band { padding: 40px 0; }
+      .inner { padding: 0 22px; }
+      .intro { flex-direction: column; gap: 22px; }
+      .photo { width: 120px; height: 148px; font-size: 30px; }
+      h1 { font-size: 29px; }
+      .news li { flex-direction: column; gap: 4px; }
       .edu { flex-direction: column; gap: 2px; }
     }
   </style>
@@ -161,63 +148,71 @@
   </div>
 </nav>
 
-<!-- ==================== BIO ==================== -->
-<div class="page" id="page-bio">
-
-  <!-- 소개: 피치 -->
-  <div class="band band-soft">
-    <div class="inner">
-      <div class="intro">
-        <div class="intro-text">
-          <h1>Suyong Yun</h1>
-          <p class="role">Integrated M.S./Ph.D. Student · Artificial Intelligence · Kyung Hee University</p>
-          <p>
-            I am an Integrated M.S./Ph.D. student in Artificial Intelligence at
-            <a href="https://khu.ac.kr/">Kyung Hee University</a>, working in the
-            <a href="http://ami.khu.ac.kr/">AugMented Intelligence (AMI) Lab</a> under the supervision of
-            Prof. <a href="https://sites.google.com/site/sseongtaekim/home">Seong-Tae Kim</a>.
-          </p>
-          <p>
-            I study how multimodal models can watch and reason about video. In particular, I am interested in
-            long-form and streaming videos, where the evidence needed to answer a question is scattered across
-            long time spans, and in making video-language models decide where to look efficiently.
-          </p>
-          <div class="links">
-            <a href="mailto:sy9267@khu.ac.kr">Email</a>
-            <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">Google Scholar</a>
-            <a href="https://github.com/suyong-3">GitHub</a>
-            <a href="https://www.linkedin.com/in/sy980612/">LinkedIn</a>
-            <!-- CV를 올리면 아래 주석을 해제하세요 (index.html 옆에 cv.pdf 업로드)
-            <a href="cv.pdf">CV</a>
-            -->
-          </div>
-        </div>
-        <!-- 프로필 사진: profile.jpg 를 index.html 옆에 업로드하면 표시됩니다 -->
-        <div class="photo">
-          <img src="profile.jpg" alt="Suyong Yun" onerror="this.remove()">
-          <span>SY</span>
+<!-- ==================== 상단 프로필 (모든 탭에서 항상 보임) ==================== -->
+<header class="band band-soft profile">
+  <div class="inner">
+    <div class="intro">
+      <!-- 프로필 사진: profile.jpg 를 index.html 옆에 업로드하면 표시됩니다 -->
+      <div class="photo">
+        <img src="profile.jpg" alt="Suyong Yun" onerror="this.remove()">
+        <span>SY</span>
+      </div>
+      <div class="intro-text">
+        <h1>Suyong Yun</h1>
+        <p class="role">Integrated M.S./Ph.D. Student · Artificial Intelligence · Kyung Hee University</p>
+        <div class="links">
+          <a href="mailto:sy9267@khu.ac.kr">Email</a>
+          <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">Google Scholar</a>
+          <a href="https://github.com/suyong-3">GitHub</a>
+          <a href="https://www.linkedin.com/in/sy980612/">LinkedIn</a>
+          <!-- CV를 올리면 아래 주석을 해제하세요 (index.html 옆에 cv.pdf 업로드)
+          <a href="cv.pdf">CV</a>
+          -->
         </div>
       </div>
     </div>
   </div>
+</header>
 
-  <!-- 연구 분야: 흰 배경 + 파스텔 키워드 -->
+<!-- ==================== BIO ==================== -->
+<div class="page" id="page-bio">
+
+  <!-- 소개 -->
   <div class="band band-white">
-    <div class="inner">
-      <h2><span class="dot"></span>Research Interests</h2>
+    <div class="inner sec">
+      <div class="sec-label">About</div>
+      <div class="about">
+        <p>
+          I am an Integrated M.S./Ph.D. student in Artificial Intelligence at
+          <a href="https://khu.ac.kr/">Kyung Hee University</a>, working in the
+          <a href="http://ami.khu.ac.kr/">AugMented Intelligence (AMI) Lab</a> under the supervision of
+          Prof. <a href="https://sites.google.com/site/sseongtaekim/home">Seong-Tae Kim</a>.
+        </p>
+        <p>
+          I study how multimodal models can watch and reason about video. In particular, I am interested in
+          long-form and streaming videos, where the evidence needed to answer a question is scattered across
+          long time spans, and in making video-language models decide where to look efficiently.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 연구 분야 -->
+  <div class="band band-soft">
+    <div class="inner sec">
+      <div class="sec-label">Research Interests</div>
       <div class="chips">
         <span>Video-Language Understanding</span>
         <span>Long-Form Video QA</span>
         <span>Streaming Video</span>
-        <span>Multimodal LLMs</span>
       </div>
     </div>
   </div>
 
-  <!-- 소식: 크림 -->
-  <div class="band band-soft">
-    <div class="inner">
-      <h2><span class="dot"></span>News</h2>
+  <!-- 소식 -->
+  <div class="band band-white">
+    <div class="inner sec">
+      <div class="sec-label">News</div>
       <ul class="news">
         <!-- 새 소식은 맨 위에 <li> 한 줄을 복사해서 추가하세요 -->
         <li><span class="date">Jun 2026</span>
@@ -226,18 +221,20 @@
     </div>
   </div>
 
-  <!-- 학력: 흰 배경 -->
-  <div class="band band-white">
-    <div class="inner">
-      <h2><span class="dot"></span>Education</h2>
-      <div class="edu">
-        <div>
-          <div class="what">Kyung Hee University</div>
-          <div class="sub">Integrated M.S./Ph.D. in Artificial Intelligence · Advisor: Prof. Seong-Tae Kim</div>
+  <!-- 학력 -->
+  <div class="band band-soft">
+    <div class="inner sec">
+      <div class="sec-label">Education</div>
+      <div>
+        <div class="edu">
+          <div>
+            <div class="what">Kyung Hee University</div>
+            <div class="sub">Integrated M.S./Ph.D. in Artificial Intelligence · Advisor: Prof. Seong-Tae Kim</div>
+          </div>
+          <div class="when">2025 – Present</div>
         </div>
-        <div class="when">2025 – Present</div>
+        <!-- 학부를 추가하려면 위의 <div class="edu"> ... </div> 블록을 복사해 여기에 붙이세요 -->
       </div>
-      <!-- 학부를 추가하려면 위의 <div class="edu"> ... </div> 블록을 복사해 여기에 붙이세요 -->
     </div>
   </div>
 </div>
@@ -245,47 +242,39 @@
 <!-- ==================== PROJECTS ==================== -->
 <div class="page" id="page-projects">
 
-  <!-- 헤더: 버터 -->
-  <div class="band band-soft">
-    <div class="inner">
-      <h1>Projects</h1>
-      <p class="page-intro">Publications and research projects. See also
-        <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">Google Scholar</a>.</p>
-    </div>
-  </div>
-
   <div class="band band-white">
-    <div class="inner">
-      <h2><span class="dot"></span>Publications</h2>
-
-      <!-- 논문 하나 = <div class="pub"> ... </div> 블록 하나. 새 논문은 이 블록을 복사해서 위에 붙이세요 -->
-      <div class="pub">
-        <div class="pub-thumb">
-          <a href="https://geppa.github.io/ReQuest/">
-            <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 표시됩니다 -->
-            <img src="request.jpg" alt="ReQuest"
-                 onerror="this.outerHTML='&lt;div class=&quot;thumb-fallback&quot;&gt;ReQuest&lt;/div&gt;'">
-          </a>
-        </div>
-        <div class="pub-body">
-          <span class="venue-tag">ECCV 2026</span>
-          <a class="pub-title" href="https://geppa.github.io/ReQuest/">ReQuest: Rethinking-based Question-Aware Frame Selection for Long-Form Video QA</a>
-          <div class="pub-authors">
-            Minkuk Kim*, <span class="me">Suyong Yun*</span>, Young Tae Kim, Jinyoung Moon, Jinwoo Choi†,
-            <a href="https://sites.google.com/site/sseongtaekim/home">Seong Tae Kim</a>†
+    <div class="inner sec">
+      <div class="sec-label">Publications</div>
+      <div>
+        <!-- 논문 하나 = <div class="pub"> ... </div> 블록 하나. 새 논문은 이 블록을 복사해서 위에 붙이세요 -->
+        <div class="pub">
+          <div class="pub-thumb">
+            <a href="https://geppa.github.io/ReQuest/">
+              <!-- 논문 대표 그림을 request.jpg 로 index.html 옆에 업로드하면 표시됩니다 -->
+              <img src="request.jpg" alt="ReQuest"
+                   onerror="this.outerHTML='&lt;div class=&quot;thumb-fallback&quot;&gt;ReQuest&lt;/div&gt;'">
+            </a>
           </div>
-          <div class="pub-venue">European Conference on Computer Vision (ECCV), 2026</div>
-          <p class="pub-desc">
-            Answer first from uniformly sampled frames, and only when the model is uncertain, let a lightweight
-            question-aware selector pick better frames for a second look, all with the MLLM kept frozen.
-          </p>
-          <div class="pub-links">
-            <a href="https://geppa.github.io/ReQuest/">Project Page →</a>
+          <div class="pub-body">
+            <span class="venue-tag">ECCV 2026</span>
+            <a class="pub-title" href="https://geppa.github.io/ReQuest/">ReQuest: Rethinking-based Question-Aware Frame Selection for Long-Form Video QA</a>
+            <div class="pub-authors">
+              Minkuk Kim*, <span class="me">Suyong Yun*</span>, Young Tae Kim, Jinyoung Moon, Jinwoo Choi†,
+              <a href="https://sites.google.com/site/sseongtaekim/home">Seong Tae Kim</a>†
+            </div>
+            <div class="pub-venue">European Conference on Computer Vision (ECCV), 2026</div>
+            <p class="pub-desc">
+              Answer first from uniformly sampled frames, and only when the model is uncertain, let a lightweight
+              question-aware selector pick better frames for a second look, all with the MLLM kept frozen.
+            </p>
+            <div class="pub-links">
+              <a href="https://geppa.github.io/ReQuest/">Project Page →</a>
+            </div>
           </div>
         </div>
+        <p class="note">* Equal contribution &nbsp;·&nbsp; † Corresponding author &nbsp;·&nbsp; Full list on
+          <a href="https://scholar.google.com/citations?user=Rg4LslgAAAAJ&hl=ko">Google Scholar</a></p>
       </div>
-
-      <p class="note">* Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
     </div>
   </div>
 </div>
