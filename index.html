@@ -38,6 +38,8 @@
     .band { padding: 56px 0; }
     .band-soft  { background: var(--soft); }
     .band-white { background: var(--white); }
+    .page .band-white + .band-white { border-top: 1px solid var(--line); }
+    .page .band { padding: 44px 0; }
 
     /* ---------- 상단 메뉴 ---------- */
     nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -198,7 +200,7 @@
   </div>
 
   <!-- 연구 분야 -->
-  <div class="band band-soft">
+  <div class="band band-white">
     <div class="inner sec">
       <div class="sec-label">Research Interests</div>
       <div class="chips">
@@ -222,7 +224,7 @@
   </div>
 
   <!-- 학력 -->
-  <div class="band band-soft">
+  <div class="band band-white">
     <div class="inner sec">
       <div class="sec-label">Education</div>
       <div>
